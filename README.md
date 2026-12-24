@@ -2,16 +2,16 @@
 
 <p align="center">
 
-  **A maintainable, reusable and scalable REST API automation framework built with Java, Rest Assured and TestNG.**
+**A maintainable, reusable and scalable REST API automation framework built with Java, Rest Assured and TestNG.**
 
-  <br/>
+<br/>
 
-  ![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk)
-  ![Rest Assured](https://img.shields.io/badge/Rest%20Assured-5.5.6-brightgreen)
-  ![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red)
-  ![Maven](https://img.shields.io/badge/Maven-3.9.11-blue?logo=apachemaven)
-  ![Jackson](https://img.shields.io/badge/Jackson-JSON-yellow)
-  ![License](https://img.shields.io/badge/License-MIT-green)
+![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk)
+![Rest Assured](https://img.shields.io/badge/Rest%20Assured-5.5.6-brightgreen)
+![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red)
+![Maven](https://img.shields.io/badge/Maven-3.9.11-blue?logo=apachemaven)
+![Jackson](https://img.shields.io/badge/Jackson-JSON-yellow)
+![API Automation CI](https://github.com/subbu-kongani-dev/java-rest-assured-api-automation/actions/workflows/api-automation.yml/badge.svg?branch=main)
 
 </p>
 
@@ -33,8 +33,9 @@ It demonstrates practical API automation engineering concepts, including:
 - HTTP response validation.
 - Test lifecycle management using TestNG.
 - Test data cleanup and failure handling.
+- Automated CI execution using GitHub Actions.
 
-**The objective:** Build a practical API automation framework that demonstrates core Java, REST API testing, framework design and engineering best practices.
+**Objective:** Demonstrate practical Java API automation engineering, framework design and quality engineering best practices.
 
 ## ✨ Key Features
 
@@ -50,17 +51,19 @@ It demonstrates practical API automation engineering concepts, including:
 | 🧪 TestNG Integration | Test execution and assertion management |
 | 🔄 CRUD Validation | Complete booking lifecycle validation |
 | 🧹 Test Cleanup | Attempts to remove test-created data when execution fails |
-| 📦 Maven Wrapper | Consistent Maven execution without requiring a separate Maven installation |
+| 📦 Maven Wrapper | Consistent Maven execution without a separate Maven installation |
+| 🚀 GitHub Actions CI | Automated test execution on pushes and pull requests |
 
 ## 🛠️ Technology Stack
 
 | Technology | Version | Responsibility |
-|---|---:|---|
+|---|---|---|
 | Java | 17+ | Programming language |
 | Rest Assured | 5.5.6 | REST API automation |
 | TestNG | 7.11.0 | Test execution and assertions |
 | Maven | 3.9.11 | Build and dependency management |
 | Jackson | 2.18.3 | JSON serialization and deserialization |
+| GitHub Actions | GitHub-hosted | Continuous integration |
 
 ## 🏗️ Framework Architecture
 
@@ -93,6 +96,10 @@ flowchart TD
 ```text
 java-rest-assured-testing-api-automation/
 │
+├── .github/
+│   └── workflows/
+│       └── api-automation.yml
+│
 ├── .mvn/
 │   └── wrapper/
 │       └── maven-wrapper.properties
@@ -101,7 +108,6 @@ java-rest-assured-testing-api-automation/
 │   ├── main/
 │   │   ├── java/
 │   │   │   └── io/github/subbu_kongani_dev/api/
-│   │   │       │
 │   │   │       ├── client/
 │   │   │       │   ├── AuthClient.java
 │   │   │       │   └── BookingClient.java
@@ -125,7 +131,6 @@ java-rest-assured-testing-api-automation/
 │   └── test/
 │       ├── java/
 │       │   └── io/github/subbu_kongani_dev/api/
-│       │       │
 │       │       ├── base/
 │       │       │   └── BaseApiTest.java
 │       │       │
@@ -153,6 +158,7 @@ java-rest-assured-testing-api-automation/
 | `base` | Provides common test initialization |
 | `tests` | Contains end-to-end API test scenarios |
 | `resources` | Maintains configuration and TestNG suite definitions |
+| `.github/workflows` | Defines automated GitHub Actions CI execution |
 
 ## 🔄 Implemented API Workflow
 
@@ -178,7 +184,7 @@ flowchart TD
     M --> N(["Test Passed"])
     E -.-> O["Finally Block: Cleanup if Needed"]
     O -.-> P["Attempt Booking Deletion"]
-    
+
     style A fill:#dbeafe,stroke:#2563eb,color:#172554
     style N fill:#dcfce7,stroke:#16a34a,color:#14532d
     style X fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
@@ -196,7 +202,7 @@ flowchart TD
 | 5 | DELETE | Delete booking | 201 |
 | 6 | GET | Verify deleted booking | 404 |
 
-**Additional validation:**
+**Additional validations:**
 
 - Generated booking ID is greater than zero.
 - Booking response contains booking details.
@@ -205,19 +211,17 @@ flowchart TD
 - Partial updates are validated.
 - Cleanup is attempted if the test fails before successful deletion.
 
-> Note: The status codes above reflect the expectations currently implemented in this project's test class.
+> Note: These status codes represent the expectations currently implemented in the test class.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure you have:
-
 - Java JDK 17 or later.
 - Git.
 - Internet connectivity to access the demo API.
 
-**Maven installation is not mandatory** because the project includes Maven Wrapper.
+Maven installation is not mandatory because the project includes Maven Wrapper.
 
 Verify Java and Git:
 
@@ -231,24 +235,24 @@ git --version
 ```bash
 git clone https://github.com/subbu-kongani-dev/java-rest-assured-api-automation.git
 
-cd java-rest-assured-testing-api-automation
+cd java-rest-assured-api-automation
 ```
 
 ### Execute the test suite
 
-**macOS / Linux:**
+**macOS / Linux**
 
 ```bash
 ./mvnw clean test
 ```
 
-**Windows:**
+**Windows**
 
 ```bash
 mvnw.cmd clean test
 ```
 
-### Run using locally installed Maven
+**Using locally installed Maven**
 
 ```bash
 mvn clean test
@@ -290,7 +294,7 @@ response.timeout=15000
 
 ### Configuration override strategy
 
-The framework supports three configuration sources with the following precedence:
+The framework supports the following configuration precedence:
 
 ```mermaid
 flowchart TD
@@ -331,7 +335,51 @@ export API_PASSWORD=password123
 
 JVM system properties take precedence over environment variables.
 
-**Security note:** The credentials currently configured are public demo API credentials. Do not commit private credentials, access tokens or production secrets. Use environment variables or a secure CI/CD secret store for sensitive environments.
+**Security note:** The credentials currently configured are public demo API credentials. Never commit private credentials, access tokens or production secrets. Use environment variables or a secure CI/CD secret store for sensitive environments.
+
+## 🚀 Continuous Integration – GitHub Actions
+
+The project integrates GitHub Actions to automatically execute API automation tests.
+
+### CI triggers
+
+| Trigger | Description |
+|---|---|
+| Push to `main` | Executes the API automation suite |
+| Pull request targeting `main` | Executes tests before merging |
+| Manual workflow dispatch | Allows manual workflow execution |
+
+### CI execution flow
+
+```mermaid
+flowchart TD
+    A["Developer Push / Pull Request"] --> B["GitHub Actions Trigger"]
+    B --> C["Checkout Repository"]
+    C --> D["Setup Java 17"]
+    D --> E["Configure Maven Cache"]
+    E --> F["Execute ./mvnw clean test"]
+    F --> G{"Tests Passed?"}
+    G -->|Yes| H["CI Successful"]
+    G -->|No| I["CI Failed"]
+    H --> J["Upload Test Reports"]
+    I --> J
+    J --> K["Review Workflow Results"]
+
+    style H fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style I fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style J fill:#dbeafe,stroke:#2563eb,color:#172554
+```
+
+### CI capabilities
+
+- Automated Java 17 setup.
+- Maven dependency caching.
+- Maven Wrapper-based test execution.
+- Automated test execution on pushes and pull requests.
+- Test report artifact upload.
+- Workflow execution visibility through GitHub Actions.
+
+**View CI execution:** [GitHub Actions Workflow Runs](https://github.com/subbu-kongani-dev/java-rest-assured-api-automation/actions)
 
 ## 🧪 Test Execution and Reports
 
@@ -341,7 +389,7 @@ The TestNG suite is configured in:
 src/test/resources/testng.xml
 ```
 
-Maven Surefire executes the configured TestNG tests as part of the Maven test lifecycle.
+Maven Surefire executes the configured TestNG tests during the Maven test lifecycle.
 
 ### Run tests
 
@@ -359,9 +407,11 @@ target/surefire-reports/
 
 The reports provide test execution results, including passed tests, failures and errors.
 
+GitHub Actions also uploads the Surefire reports as workflow artifacts, where available.
+
 ## 🧩 Design Principles
 
-This framework follows a few practical engineering principles:
+This framework follows practical engineering principles:
 
 - **Separation of concerns:** API clients, configuration, models and tests have distinct responsibilities.
 - **Reusability:** Common HTTP configuration is maintained centrally.
@@ -369,6 +419,7 @@ This framework follows a few practical engineering principles:
 - **Configurability:** Environment settings and timeouts can be overridden without source-code changes.
 - **Readability:** Explicit Java models, meaningful method names and JavaDoc documentation.
 - **Reliability:** Test-created booking data is cleaned up when the test fails before deletion.
+- **Continuous integration:** Automated test execution provides early feedback on code changes.
 
 ## 🗺️ Future Enhancements
 
@@ -380,9 +431,9 @@ The following capabilities are planned but are not yet implemented:
 - [ ] Reusable assertion utilities.
 - [ ] Environment-specific configuration profiles.
 - [ ] Maven formatting and static code analysis.
-- [ ] GitHub Actions CI pipeline.
 - [ ] Allure reporting integration.
 - [ ] API contract testing.
+- [ ] Expanded endpoint-level test coverage.
 
 ## 👨‍💻 Author
 
@@ -396,8 +447,8 @@ Quality Engineering | Java | Rest Assured | TestNG | API Automation
 
 <p align="center">
 
-  **Built to demonstrate practical API automation engineering with Java and Rest Assured.**
+**Built to demonstrate practical API automation engineering with Java and Rest Assured.**
 
-  ⭐ If you find this project useful, consider giving it a star!
+⭐ If you find this project useful, consider giving it a star!
 
 </p>
