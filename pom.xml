@@ -11,12 +11,10 @@
     <groupId>io.github.subbu-kongani-dev</groupId>
     <artifactId>java-rest-assured-testing-api-automation</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-
     <name>Java Rest Assured TestNG API Automation</name>
 
+    <!-- Project Properties -->
     <properties>
-
-        <!-- Java Configuration -->
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -24,7 +22,6 @@
         <restassured.version>5.5.6</restassured.version>
         <testng.version>7.11.0</testng.version>
         <jackson.version>2.18.3</jackson.version>
-
     </properties>
 
     <!-- Dependencies -->
@@ -63,9 +60,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
-                <configuration>
-                    <release>17</release>
-                </configuration>
             </plugin>
 
             <!-- TestNG Execution -->
@@ -73,6 +67,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>
+                            src/test/resources/testng.xml
+                        </suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
             </plugin>
 
         </plugins>
