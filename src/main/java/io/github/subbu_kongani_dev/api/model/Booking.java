@@ -3,90 +3,182 @@ package io.github.subbu_kongani_dev.api.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/**
+ * Represents a booking entity in the Restful Booker API.
+ *
+ * <p>This model is used to construct booking request payloads
+ * and deserialize booking response payloads.</p>
+ *
+ * <p>The model contains guest information, booking price,
+ * deposit status, booking dates, and additional requirements.</p>
+ */
 public class Booking {
 
+    /** First name of the guest. */
     @JsonProperty("firstname")
-    private String firstname;
+    private String firstName;
 
+    /** Last name of the guest. */
     @JsonProperty("lastname")
-    private String lastname;
+    private String lastName;
 
+    /** Total booking price. */
     @JsonProperty("totalprice")
-    private int totalprice;
+    private int totalPrice;
 
+    /** Indicates whether the deposit has been paid. */
     @JsonProperty("depositpaid")
-    private boolean depositpaid;
+    private boolean depositPaid;
 
+    /** Check-in and check-out dates associated with the booking. */
     @JsonProperty("bookingdates")
-    private BookingDates bookingdates;
+    private BookingDates bookingDates;
 
+    /** Additional requirements or preferences for the booking. */
     @JsonProperty("additionalneeds")
-    private String additionalneeds;
+    private String additionalNeeds;
 
+    /**
+     * Creates an empty booking object.
+     *
+     * <p>Used by Jackson during JSON deserialization.</p>
+     */
     public Booking() {
     }
 
+    /**
+     * Creates a booking with the supplied booking information.
+     *
+     * @param firstName      guest first name
+     * @param lastName       guest last name
+     * @param totalPrice     total booking price
+     * @param depositPaid    whether the deposit has been paid
+     * @param bookingDates   booking check-in and check-out dates
+     * @param additionalNeeds additional guest requirements
+     */
     public Booking(
-        String firstname,
-        String lastname,
-        int totalprice,
-        boolean depositpaid,
-        BookingDates bookingdates,
-        String additionalneeds) {
+        String firstName,
+        String lastName,
+        int totalPrice,
+        boolean depositPaid,
+        BookingDates bookingDates,
+        String additionalNeeds) {
 
-        this.firstname = firstname;
-        this.lastname = lastname;
-        this.totalprice = totalprice;
-        this.depositpaid = depositpaid;
-        this.bookingdates = bookingdates;
-        this.additionalneeds = additionalneeds;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.totalPrice = totalPrice;
+        this.depositPaid = depositPaid;
+        this.bookingDates = bookingDates;
+        this.additionalNeeds = additionalNeeds;
     }
 
+    /**
+     * Returns the guest first name.
+     *
+     * @return guest first name
+     */
     public String getFirstName() {
-        return firstname;
+        return firstName;
     }
 
-    public void setFirstName(String firstname) {
-        this.firstname = firstname;
+    /**
+     * Sets the guest first name.
+     *
+     * @param firstName guest first name
+     */
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
+    /**
+     * Returns the guest last name.
+     *
+     * @return guest last name
+     */
     public String getLastName() {
-        return lastname;
+        return lastName;
     }
 
-    public void setLastName(String lastname) {
-        this.lastname = lastname;
+    /**
+     * Sets the guest last name.
+     *
+     * @param lastName guest last name
+     */
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
+    /**
+     * Returns the total booking price.
+     *
+     * @return total booking price
+     */
     public int getTotalPrice() {
-        return totalprice;
+        return totalPrice;
     }
 
-    public void setTotalPrice(int totalprice) {
-        this.totalprice = totalprice;
+    /**
+     * Sets the total booking price.
+     *
+     * @param totalPrice total booking price
+     */
+    public void setTotalPrice(int totalPrice) {
+        this.totalPrice = totalPrice;
     }
 
+    /**
+     * Indicates whether the booking deposit has been paid.
+     *
+     * @return {@code true} if the deposit has been paid;
+     *         {@code false} otherwise
+     */
     public boolean isDepositPaid() {
-        return depositpaid;
+        return depositPaid;
     }
 
-    public void setDepositPaid(boolean depositpaid) {
-        this.depositpaid = depositpaid;
+    /**
+     * Sets the booking deposit payment status.
+     *
+     * @param depositPaid {@code true} if the deposit has been paid;
+     *                    {@code false} otherwise
+     */
+    public void setDepositPaid(boolean depositPaid) {
+        this.depositPaid = depositPaid;
     }
 
+    /**
+     * Returns the booking dates.
+     *
+     * @return booking dates containing check-in and check-out details
+     */
     public BookingDates getBookingDates() {
-        return bookingdates;
+        return bookingDates;
     }
 
-    public void setBookingDates(BookingDates bookingdates) {
-        this.bookingdates = bookingdates;
+    /**
+     * Sets the booking dates.
+     *
+     * @param bookingDates booking check-in and check-out details
+     */
+    public void setBookingDates(BookingDates bookingDates) {
+        this.bookingDates = bookingDates;
     }
 
+    /**
+     * Returns the additional booking requirements.
+     *
+     * @return additional booking requirements
+     */
     public String getAdditionalNeeds() {
-        return additionalneeds;
+        return additionalNeeds;
     }
 
-    public void setAdditionalNeeds(String additionalneeds) {
-        this.additionalneeds = additionalneeds;
+    /**
+     * Sets the additional booking requirements.
+     *
+     * @param additionalNeeds additional booking requirements
+     */
+    public void setAdditionalNeeds(String additionalNeeds) {
+        this.additionalNeeds = additionalNeeds;
     }
 }

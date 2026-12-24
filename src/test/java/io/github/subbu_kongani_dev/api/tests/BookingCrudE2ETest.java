@@ -145,7 +145,7 @@ public class BookingCrudE2ETest extends BaseApiTest {
                 "firstname", "David",
                 "totalprice", 2900);
 
-            Response partialUpdateResponse = bookingClient.paratialUpdateBooking(
+            Response partialUpdateResponse = bookingClient.partialUpdateBooking(
                 bookingId,
                 partialUpdates,
                 authToken);
