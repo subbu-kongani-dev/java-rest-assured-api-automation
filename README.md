@@ -1,43 +1,107 @@
-# Java REST Assured API Automation Framework
+# 🚀 Java REST Assured API Automation Framework
 
-A Java-based REST API automation framework built using **Rest Assured, TestNG, Maven and Jackson**. This project demonstrates reusable API automation architecture, configuration management, request specifications, CRUD operations, response validation and test cleanup.
+<p align="center">
 
-## Project Overview
+  **A maintainable, reusable and scalable REST API automation framework built with Java, Rest Assured and TestNG.**
 
-This framework automates end-to-end API scenarios against the [Restful Booker API](https://restful-booker.herokuapp.com/apidoc/index.html).
+  <br/>
 
-### Key Features
+  ![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk)
+  ![Rest Assured](https://img.shields.io/badge/Rest%20Assured-5.5.6-brightgreen)
+  ![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red)
+  ![Maven](https://img.shields.io/badge/Maven-3.9.11-blue?logo=apachemaven)
+  ![Jackson](https://img.shields.io/badge/Jackson-JSON-yellow)
+  ![License](https://img.shields.io/badge/License-MIT-green)
 
-- Reusable Rest Assured request specification.
-- API client layer for endpoint interactions.
-- Centralized configuration management.
-- Request and response POJO serialization/deserialization using Jackson.
-- Authentication token generation.
-- HTTP connection and response timeout configuration.
-- Request and response logging when Rest Assured validation fails.
-- TestNG-based test execution and assertions.
-- End-to-end booking CRUD lifecycle validation.
-- Cleanup logic to remove test data when a test fails.
+</p>
 
-## Technology Stack
+---
 
-| Technology | Purpose |
+## 📌 Overview
+
+This repository demonstrates a Java-based REST API automation framework designed with maintainability, reusability and clean architecture in mind.
+
+The framework automates end-to-end API scenarios against the [Restful Booker API](https://restful-booker.herokuapp.com/apidoc/index.html).
+
+It demonstrates practical API automation engineering concepts, including:
+
+- Reusable API client architecture.
+- Centralized request specification management.
+- Configurable environment and HTTP settings.
+- JSON serialization and deserialization using Jackson.
+- Authentication and secured API operations.
+- HTTP response validation.
+- Test lifecycle management using TestNG.
+- Test data cleanup and failure handling.
+
+**The objective:** Build a practical API automation framework that demonstrates core Java, REST API testing, framework design and engineering best practices.
+
+## ✨ Key Features
+
+| Feature | Description |
 |---|---|
-| Java 17 | Programming language |
-| Rest Assured | REST API automation |
-| TestNG | Test execution and assertions |
-| Maven | Build and dependency management |
-| Jackson | JSON serialization and deserialization |
+| 🔌 API Client Layer | Dedicated clients for authentication and booking operations |
+| ⚙️ Configuration Management | Centralized configuration with environment and JVM overrides |
+| 📦 POJO Models | Strongly typed request and response models using Jackson |
+| 🔐 Authentication | Dynamic authentication token generation |
+| 🌐 Request Specification | Reusable HTTP configuration and common headers |
+| ⏱️ Timeout Management | Configurable connection and response timeouts |
+| 📝 Conditional Logging | Request and response logging when Rest Assured validation fails |
+| 🧪 TestNG Integration | Test execution and assertion management |
+| 🔄 CRUD Validation | Complete booking lifecycle validation |
+| 🧹 Test Cleanup | Attempts to remove test-created data when execution fails |
+| 📦 Maven Wrapper | Consistent Maven execution without requiring a separate Maven installation |
 
-## Project Architecture
+## 🛠️ Technology Stack
+
+| Technology | Version | Responsibility |
+|---|---:|---|
+| Java | 17+ | Programming language |
+| Rest Assured | 5.5.6 | REST API automation |
+| TestNG | 7.11.0 | Test execution and assertions |
+| Maven | 3.9.11 | Build and dependency management |
+| Jackson | 2.18.3 | JSON serialization and deserialization |
+
+## 🏗️ Framework Architecture
+
+The framework follows a layered structure to separate configuration, request construction, API interactions, data models and test execution.
+
+### High-level architecture
+
+```mermaid
+flowchart TD
+    A["🧪 Test Layer<br/>BookingCrudE2ETest"] --> B["🏗️ Base Test Layer<br/>BaseApiTest"]
+    B --> C["🔌 API Client Layer<br/>AuthClient / BookingClient"]
+    C --> D["⚙️ Request Specification<br/>RequestSpecFactory"]
+    D --> E["🌐 Restful Booker API"]
+
+    F["📦 Model Layer<br/>Request and Response POJOs"] <--> C
+    G["⚙️ Configuration Layer<br/>Config / config.properties"] --> D
+    G --> C
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#172554
+    style B fill:#e0e7ff,stroke:#4f46e5,color:#1e1b4b
+    style C fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style D fill:#fef3c7,stroke:#d97706,color:#78350f
+    style E fill:#fce7f3,stroke:#db2777,color:#831843
+    style F fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    style G fill:#cffafe,stroke:#0891b2,color:#164e63
+```
+
+### Project structure
 
 ```text
 java-rest-assured-testing-api-automation/
+│
+├── .mvn/
+│   └── wrapper/
+│       └── maven-wrapper.properties
 │
 ├── src/
 │   ├── main/
 │   │   ├── java/
 │   │   │   └── io/github/subbu_kongani_dev/api/
+│   │   │       │
 │   │   │       ├── client/
 │   │   │       │   ├── AuthClient.java
 │   │   │       │   └── BookingClient.java
@@ -61,6 +125,7 @@ java-rest-assured-testing-api-automation/
 │   └── test/
 │       ├── java/
 │       │   └── io/github/subbu_kongani_dev/api/
+│       │       │
 │       │       ├── base/
 │       │       │   └── BaseApiTest.java
 │       │       │
@@ -71,92 +136,268 @@ java-rest-assured-testing-api-automation/
 │           └── testng.xml
 │
 ├── .gitignore
+├── mvnw
+├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
 
-## Prerequisites
+### Component responsibilities
 
-- Java JDK 17 or later
-- Apache Maven
-- Git
+| Component | Responsibility |
+|---|---|
+| `client` | Encapsulates API endpoint interactions |
+| `config` | Loads and resolves framework configuration |
+| `model` | Represents API request and response payloads |
+| `spec` | Builds reusable Rest Assured request specifications |
+| `base` | Provides common test initialization |
+| `tests` | Contains end-to-end API test scenarios |
+| `resources` | Maintains configuration and TestNG suite definitions |
 
-Verify your installations:
+## 🔄 Implemented API Workflow
+
+The current end-to-end test validates a complete booking lifecycle.
+
+### CRUD execution flow
+
+```mermaid
+flowchart TD
+    A(["Start Test"]) --> B["Generate Authentication Token"]
+    B --> C["POST - Create Booking"]
+    C --> D{"Booking Created?"}
+    D -->|Yes| E["Capture Booking ID"]
+    D -->|No| X(["Test Failure"])
+    E --> F["GET - Retrieve Booking"]
+    F --> G["Validate Booking Details"]
+    G --> H["PUT - Replace Booking"]
+    H --> I["Validate Updated Details"]
+    I --> J["PATCH - Partial Update"]
+    J --> K["Validate Partial Update"]
+    K --> L["DELETE - Remove Booking"]
+    L --> M["GET - Verify HTTP 404"]
+    M --> N(["Test Passed"])
+    E -.-> O["Finally Block: Cleanup if Needed"]
+    O -.-> P["Attempt Booking Deletion"]
+    
+    style A fill:#dbeafe,stroke:#2563eb,color:#172554
+    style N fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style X fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style O fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+### Implemented scenarios
+
+| Step | HTTP Method | Operation | Expected Status |
+|---:|---|---|---:|
+| 1 | POST | Create booking | 200 |
+| 2 | GET | Retrieve booking | 200 |
+| 3 | PUT | Replace booking details | 200 |
+| 4 | PATCH | Partially update booking | 200 |
+| 5 | DELETE | Delete booking | 201 |
+| 6 | GET | Verify deleted booking | 404 |
+
+**Additional validation:**
+
+- Generated booking ID is greater than zero.
+- Booking response contains booking details.
+- Guest information is validated.
+- Updated booking information is validated.
+- Partial updates are validated.
+- Cleanup is attempted if the test fails before successful deletion.
+
+> Note: The status codes above reflect the expectations currently implemented in this project's test class.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have:
+
+- Java JDK 17 or later.
+- Git.
+- Internet connectivity to access the demo API.
+
+**Maven installation is not mandatory** because the project includes Maven Wrapper.
+
+Verify Java and Git:
 
 ```bash
 java -version
-mvn -version
 git --version
 ```
 
-## Clone the Repository
+### Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/subbu-kongani-dev/java-rest-assured-api-automation.git
+
 cd java-rest-assured-testing-api-automation
 ```
 
-## Execute Tests
+### Execute the test suite
 
-Run the complete test suite:
+**macOS / Linux:**
+
+```bash
+./mvnw clean test
+```
+
+**Windows:**
+
+```bash
+mvnw.cmd clean test
+```
+
+### Run using locally installed Maven
 
 ```bash
 mvn clean test
 ```
 
-## Current End-to-End Scenario
+### Expected execution
 
-The booking CRUD test validates the following workflow:
+```text
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-1. Generate authentication token.
-2. Create a booking using POST.
-3. Retrieve booking details using GET.
-4. Update booking details using PUT.
-5. Partially update booking details using PATCH.
-6. Delete the booking using DELETE.
-7. Verify the deleted booking is no longer accessible.
-8. Clean up test data if the test fails before deletion.
+[INFO] BUILD SUCCESS
+```
 
-## Configuration
+The exact output depends on the execution environment and API availability.
 
-Application configuration is maintained in:
+## ⚙️ Configuration Management
+
+Framework configuration is maintained in:
 
 ```text
 src/main/resources/config.properties
 ```
 
-The framework supports configuration overrides through system properties and environment variables.
+### Default configuration
 
-The current configuration targets the Restful Booker demo API.
+```properties
+environment=qa
+base.url=https://restful-booker.herokuapp.com
 
-## Test Execution
+api.username=admin
+api.password=password123
 
-TestNG test execution is configured through:
+content.type=application/json
+accept.type=application/json
+
+connection.timeout=10000
+response.timeout=15000
+```
+
+### Configuration override strategy
+
+The framework supports three configuration sources with the following precedence:
+
+```mermaid
+flowchart TD
+    A["JVM System Properties"] --> B{"Value Provided?"}
+    B -->|Yes| C["Use JVM Property"]
+    B -->|No| D["Environment Variables"]
+    D --> E{"Value Provided?"}
+    E -->|Yes| F["Use Environment Variable"]
+    E -->|No| G["config.properties"]
+    G --> H{"Value Provided?"}
+    H -->|Yes| I["Use Properties Value"]
+    H -->|No| J["Use Default Value"]
+
+    style C fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style F fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style I fill:#dbeafe,stroke:#2563eb,color:#172554
+    style J fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+### Override using environment variables
+
+```bash
+export BASE_URL=https://restful-booker.herokuapp.com
+export API_USERNAME=admin
+export API_PASSWORD=password123
+
+./mvnw clean test
+```
+
+### Override using JVM system properties
+
+```bash
+./mvnw clean test \
+  -Dbase.url=https://restful-booker.herokuapp.com \
+  -Dapi.username=admin \
+  -Dapi.password=password123
+```
+
+JVM system properties take precedence over environment variables.
+
+**Security note:** The credentials currently configured are public demo API credentials. Do not commit private credentials, access tokens or production secrets. Use environment variables or a secure CI/CD secret store for sensitive environments.
+
+## 🧪 Test Execution and Reports
+
+The TestNG suite is configured in:
 
 ```text
 src/test/resources/testng.xml
 ```
 
-Maven Surefire executes the TestNG suite during:
+Maven Surefire executes the configured TestNG tests as part of the Maven test lifecycle.
+
+### Run tests
 
 ```bash
-mvn clean test
+./mvnw clean test
 ```
 
-## Future Enhancements
+### View execution reports
 
-- Data-driven API testing.
-- JSON Schema validation.
-- Negative and boundary test scenarios.
-- Reusable assertion utilities.
-- Environment-specific configuration.
-- Maven formatting and static code analysis.
-- GitHub Actions CI pipeline.
-- Allure test reporting.
-- API contract testing.
+After execution, inspect:
 
-## Author
+```text
+target/surefire-reports/
+```
+
+The reports provide test execution results, including passed tests, failures and errors.
+
+## 🧩 Design Principles
+
+This framework follows a few practical engineering principles:
+
+- **Separation of concerns:** API clients, configuration, models and tests have distinct responsibilities.
+- **Reusability:** Common HTTP configuration is maintained centrally.
+- **Maintainability:** API endpoint interactions are encapsulated within client classes.
+- **Configurability:** Environment settings and timeouts can be overridden without source-code changes.
+- **Readability:** Explicit Java models, meaningful method names and JavaDoc documentation.
+- **Reliability:** Test-created booking data is cleaned up when the test fails before deletion.
+
+## 🗺️ Future Enhancements
+
+The following capabilities are planned but are not yet implemented:
+
+- [ ] Data-driven API testing.
+- [ ] JSON Schema validation.
+- [ ] Negative and boundary test scenarios.
+- [ ] Reusable assertion utilities.
+- [ ] Environment-specific configuration profiles.
+- [ ] Maven formatting and static code analysis.
+- [ ] GitHub Actions CI pipeline.
+- [ ] Allure reporting integration.
+- [ ] API contract testing.
+
+## 👨‍💻 Author
 
 **Subramanyam Kongani**
 
-Java | Rest Assured | TestNG | API Automation | Quality Engineering
+Quality Engineering | Java | Rest Assured | TestNG | API Automation
+
+[GitHub Profile](https://github.com/subbu-kongani-dev) · [Project Repository](https://github.com/subbu-kongani-dev/java-rest-assured-api-automation)
+
+---
+
+<p align="center">
+
+  **Built to demonstrate practical API automation engineering with Java and Rest Assured.**
+
+  ⭐ If you find this project useful, consider giving it a star!
+
+</p>
